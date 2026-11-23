@@ -1,5 +1,5 @@
 ---------------------------------------------------------------------------
--- Icons (mini.icons defaults, also used by pickers, mini.files and blink)
+-- Icons (mini.icons defaults, also used by pickers, explorer and blink)
 ---------------------------------------------------------------------------
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
@@ -44,7 +44,7 @@ Snacks.setup({
 	scroll = { enabled = true },
 	words = { enabled = true },
 	lazygit = { enabled = true },
-	explorer = { enabled = false },
+	explorer = { enabled = true, replace_netrw = true },
 
 	indent = {
 		enabled = true,
@@ -69,7 +69,7 @@ Snacks.setup({
 				{ icon = " ", key = "f", desc = "Find file", action = ":lua Snacks.picker.smart()" },
 				{ icon = " ", key = "g", desc = "Grep", action = ":lua Snacks.picker.grep()" },
 				{ icon = " ", key = "r", desc = "Recent", action = ":lua Snacks.picker.recent()" },
-				{ icon = " ", key = "-", desc = "Browse dir", action = ":lua MiniFiles.open()" },
+				{ icon = " ", key = "e", desc = "Explorer", action = ":lua Snacks.explorer()" },
 				{
 					icon = " ",
 					key = "c",
@@ -98,9 +98,70 @@ Snacks.setup({
 		sources = {
 			grep = { hidden = false, ignored = false },
 			files = { hidden = true },
+
+			-- File tree in the style of VS Code + Monokai Pro icons: a dim ▸/▾ in place of
+			-- folder icons, plain folder names, indentation without guide lines.
+			explorer = {
+				hidden = true,
+				ignored = true,
+				diagnostics = false,
+				auto_close = false,
+				layout = {
+					auto_hide = { "input" }, -- just the tree; `/` shows the filter
+					layout = { position = "right", width = 40, min_width = 30 },
+				},
+				icons = {
+					tree = { vertical = "  ", middle = "  ", last = "  " },
+					-- VS Code-like letters on the right; ignored files are only dimmed
+					git = {
+						modified = "M",
+						added = "A",
+						deleted = "D",
+						renamed = "R",
+						copied = "C",
+						untracked = "U",
+						ignored = "",
+						staged = "●",
+						unmerged = "!",
+					},
+				},
+				format = function(item, picker)
+					local ret = Snacks.picker.format.file(item, picker)
+					if item.dir then
+						for _, seg in ipairs(ret) do
+							if seg.virtual then -- the icon segment
+								seg[1], seg[2] = item.open and "▾ " or "▸ ", "SnacksPickerTree"
+								break
+							end
+						end
+					end
+					return ret
+				end,
+				win = { list = { keys = { ["o"] = "confirm" } } },
+			},
 		},
 	},
 })
+
+-- explorer colors follow the theme (re-applied on light/dark switch)
+local function explorer_hl()
+	vim.api.nvim_set_hl(0, "SnacksPickerDirectory", { link = "Normal" })
+	vim.api.nvim_set_hl(0, "SnacksPickerTree", { link = "Comment" })
+	vim.api.nvim_set_hl(0, "SnacksPickerPathIgnored", { link = "Comment" })
+end
+explorer_hl()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("explorer_hl", { clear = true }),
+	callback = explorer_hl,
+})
+
+-- Explorer (sidebar on the right)
+vim.keymap.set("n", "<leader>e", function()
+	Snacks.explorer()
+end, { desc = "Explorer" })
+vim.keymap.set("n", "<leader>pv", function()
+	Snacks.explorer()
+end, { desc = "Explorer" })
 
 -- Pickers (<leader>t…)
 local map = function(lhs, rhs, desc)

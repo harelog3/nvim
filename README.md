@@ -77,7 +77,21 @@ Leader is `<Space>`. Press `<leader>` and wait to see hints (mini.clue).
 | `<leader>tc` | config files |
 | `<leader>t.` | resume last picker |
 
-**Files (mini.files)**: there is no sidebar. `-` opens the current file's directory in columns; `<leader>pv` opens the project root. `l`/`<CR>` goes in or opens a file, and `h` goes up. Edit the listing like text: add a line to create a file (end it with `/` for a directory), change a name to rename, `dd` to delete (it goes to the trash), or cut a line and paste it in another directory to move it. Press `=` to apply the changes and `q` to close. `g.` toggles hidden files, and `<C-s>`/`<C-x>` open the file in a vertical/horizontal split.
+**Files (Snacks explorer)**: `<leader>e` or `<leader>pv` opens the file tree on the right and reveals the current file (`nvim .` opens it too). It is styled like VS Code: `▸`/`▾` before folders and no guide lines.
+
+| Key | Action |
+| --- | --- |
+| `l` / `<CR>` / `o` | open file or folder |
+| `h` / `<BS>` | close folder / go up to the parent |
+| `a` | create (end with `/` for a directory) |
+| `r` / `d` | rename / delete |
+| `c` / `m` | copy / move |
+| `y` / `p` | yank / paste files |
+| `H` / `I` | toggle hidden / ignored |
+| `/` | filter |
+| `q` | close |
+
+To jump straight to a file, the pickers (`<leader>t…`) are faster.
 
 **LSP**
 
