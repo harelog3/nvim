@@ -36,7 +36,8 @@ local ensure_installed = {
 	"prettier",
 	"stylua",
 	"goimports",
-	"csharpier",
+	-- pinned: the registry still serves 1.2.6, which can't parse C# 15 unions
+	{ "csharpier", version = "1.4.1" },
 	"sql-formatter",
 }
 
@@ -46,11 +47,14 @@ require("mason").setup({
 
 local registry = require("mason-registry")
 registry.refresh(function()
-	for _, name in ipairs(ensure_installed) do
+	for _, entry in ipairs(ensure_installed) do
+		local name = type(entry) == "table" and entry[1] or entry
+		local version = type(entry) == "table" and entry.version or nil
 		local ok, pkg = pcall(registry.get_package, name)
-		if ok and not pkg:is_installed() and not pkg:is_installing() then
-			vim.notify("mason: installing " .. name)
-			pkg:install()
+		local outdated = ok and version and pkg:is_installed() and pkg:get_installed_version() ~= version
+		if ok and (outdated or not pkg:is_installed()) and not pkg:is_installing() then
+			vim.notify("mason: installing " .. name .. (version and ("@" .. version) or ""))
+			pkg:install({ version = version })
 		elseif not ok then
 			vim.notify("mason: unknown package " .. name, vim.log.levels.WARN)
 		end
