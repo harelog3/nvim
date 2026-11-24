@@ -49,7 +49,9 @@ require("gitsigns").setup({
 vim.api.nvim_create_autocmd("User", {
 	pattern = "GitSignsUpdate",
 	callback = function()
-		vim.cmd.redrawstatus()
+		vim.schedule(function()
+			vim.cmd.redrawstatus()
+		end)
 	end,
 })
 

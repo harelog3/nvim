@@ -114,10 +114,16 @@ end
 _G.Statusline = M
 
 set_hls()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = set_hls })
+local group = vim.api.nvim_create_augroup("statusline", { clear = true })
+vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_hls })
+-- deferred: a synchronous redraw during ModeChanged moves the cursor in
+-- pickers that switch modes while opening (e.g. Snacks grep preview)
 vim.api.nvim_create_autocmd({ "DiagnosticChanged", "ModeChanged" }, {
+	group = group,
 	callback = function()
-		vim.cmd.redrawstatus()
+		vim.schedule(function()
+			vim.cmd.redrawstatus()
+		end)
 	end,
 })
 
