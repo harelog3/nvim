@@ -1,18 +1,18 @@
--- Everforest (medium). Light or dark follows the macOS appearance, also inside tmux.
+-- Catppuccin: Latte when macOS is light, Mocha when dark (also inside tmux).
 
-require("everforest").setup({
-	background = "medium",
-	-- let Ghostty paint the background (same color, keeps its opacity/blur)
-	transparent_background_level = 1,
-	italics = false,
-	disable_italic_comments = false,
-	ui_contrast = "low",
-	float_style = "dim",
-	diagnostic_text_highlight = false,
-	diagnostic_virtual_text = "coloured",
-	on_highlights = function(hl, palette)
-		hl.WinSeparator = { fg = palette.bg3 }
-	end,
+require("catppuccin").setup({
+	flavour = "auto", -- follows vim.o.background
+	background = { light = "latte", dark = "mocha" },
+	transparent_background = false,
+	styles = {
+		comments = { "italic" },
+		conditionals = { "italic" },
+		loops = { "italic" },
+		functions = { "bold" },
+		keywords = { "italic" },
+		booleans = { "bold" },
+		types = { "bold" },
+	},
 })
 
 -- Ask macOS for the current appearance (works the same inside and outside tmux)
@@ -29,8 +29,8 @@ local function apply(bg)
 	if bg and vim.o.background ~= bg then
 		vim.o.background = bg
 	end
-	if vim.g.colors_name ~= "everforest" or bg then
-		vim.cmd.colorscheme("everforest")
+	if not (vim.g.colors_name or ""):match("^catppuccin") or bg then
+		vim.cmd.colorscheme("catppuccin")
 	end
 end
 
