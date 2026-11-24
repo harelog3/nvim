@@ -4,6 +4,10 @@
             {
                 "language": "vue",
                 "path": "./vue.json"
+            },
+            {
+                "language": ["cs", "csharp"],
+                "path": "./csharp.json"
             }
         ]
     }

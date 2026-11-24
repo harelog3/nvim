@@ -139,6 +139,31 @@ Without the UI: `:DB sqlite:dev.db select * from users`.
 
 [roslyn.nvim](https://github.com/seblyng/roslyn.nvim) finds the `.sln`/`.slnx`/`.csproj` and starts Roslyn (installed by Mason). Use `:Roslyn target` to switch solutions. Formatting uses `csharpier`.
 
+**New files.** When you create an empty `.cs` file inside a project (`:e Foo.cs` or `a` in the explorer), it gets a file-scoped namespace and a class named after the file:
+
+```cs
+namespace MyApp.Features.Todos;
+
+public class CreateTodo
+{
+}
+```
+
+The namespace is built from `<RootNamespace>` (taken from the `.csproj`, then `Directory.Build.props`, then the project name), followed by the folders down to the file. Files outside a project and `Program.cs` are left alone.
+
+**Snippets** (`snippets/csharp.json`; type names default to the file name):
+
+| Prefix | Creates |
+| --- | --- |
+| `class` / `sclass` / `struct` | class / static class / struct |
+| `enum` / `interface` | enum / interface |
+| `record` / `rstruct` | positional record / readonly record struct |
+| `vslice` / `vs` / `vertical` | vertical slice: static class with `Request`, `Response`, `MapEndpoint` and `Handler` |
+| `ctor` | constructor |
+| `prop` / `propg` | auto property / get-only property |
+| `method` / `amethod` | method / async method |
+| `foreach` / `try` / `cw` | loop / try-catch / `Console.WriteLine` |
+
 ## Troubleshooting
 
 - **Completion stops working.** blink.cmp is pinned to the stable `1.*` releases, which use a prebuilt fuzzy binary. Check `:checkhealth blink.cmp`, then look at `~/.local/state/nvim/blink.cmp.log`.
