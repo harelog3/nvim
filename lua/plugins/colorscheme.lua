@@ -4,15 +4,45 @@ require("catppuccin").setup({
 	flavour = "auto", -- follows vim.o.background
 	background = { light = "latte", dark = "mocha" },
 	transparent_background = false,
+	-- code should never look like plain text: italics for keywords/flow/params,
+	-- bold for functions/types/constants
 	styles = {
 		comments = { "italic" },
 		conditionals = { "italic" },
 		loops = { "italic" },
-		functions = { "bold" },
 		keywords = { "italic" },
-		booleans = { "bold" },
+		functions = { "bold" },
 		types = { "bold" },
+		booleans = { "bold" },
+		numbers = {},
+		strings = {},
+		variables = {},
+		properties = {},
+		operators = {},
+		miscs = {},
 	},
+	custom_highlights = function(c)
+		local italic = { italic = true }
+		return {
+			-- parameters (treesitter + LSP semantic tokens)
+			["@variable.parameter"] = italic,
+			["@lsp.type.parameter"] = italic,
+			-- this / self / super
+			["@variable.builtin"] = { fg = c.red, italic = true },
+			-- constants and enum members
+			["@constant"] = { fg = c.peach, bold = true },
+			["@lsp.type.enumMember"] = { fg = c.teal, bold = true },
+			["@lsp.mod.readonly"] = {},
+			-- decorators / attributes / JSX tags
+			["@attribute"] = { fg = c.yellow, italic = true },
+			["@tag.attribute"] = { fg = c.yellow, italic = true },
+			["@tag"] = { fg = c.mauve, bold = true },
+			["@tag.builtin"] = { fg = c.blue },
+			-- module / namespace names
+			["@module"] = { fg = c.lavender, italic = true },
+			["@lsp.type.namespace"] = { fg = c.lavender, italic = true },
+		}
+	end,
 })
 
 -- Ask macOS for the current appearance (works the same inside and outside tmux)
