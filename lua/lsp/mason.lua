@@ -16,7 +16,6 @@ local ensure_installed = {
 	"yaml-language-server",
 	"emmet-language-server",
 	"gopls",
-	"roslyn-language-server",
 	"python-lsp-server",
 	"clangd",
 	"bash-language-server",
@@ -36,8 +35,6 @@ local ensure_installed = {
 	"prettier",
 	"stylua",
 	"goimports",
-	-- pinned: the registry still serves 1.2.6, which can't parse C# 15 unions
-	{ "csharpier", version = "1.4.1" },
 	"sql-formatter",
 }
 

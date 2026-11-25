@@ -12,7 +12,6 @@ end
 require("core.options")
 require("core.keymaps")
 require("core.autocmds")
-require("core.csharp")
 require("plugins")
 require("lsp")
 require("core.statusline")

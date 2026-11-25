@@ -1,6 +1,6 @@
 # Neovim config
 
-A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, Svelte/Solid, C# and SQL (SQLite first).
+A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, Svelte/Solid and SQL (SQLite first).
 
 Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches between light and dark with the macOS appearance, checked at startup and whenever Neovim regains focus, so it also works inside tmux. The statusline is custom and uses no plugin.
 
@@ -15,7 +15,6 @@ Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches bet
 | A [Nerd Font](https://www.nerdfonts.com/) | icons |
 | node (and optionally bun) | JS/TS language servers, prettier |
 | go | gopls, goimports |
-| .NET SDK | C# (roslyn) |
 | sqlite3 | SQL with dadbod |
 | [lazygit](https://github.com/jesseduffield/lazygit) | `<leader>gg` |
 
@@ -144,35 +143,6 @@ In the note window, `q` saves and closes. Leaving the window also saves.
 4. On save, SQL is formatted with `sql-formatter` using the SQLite dialect. Add `.sql-formatter.json` to the project to change that.
 
 Without the UI: `:DB sqlite:dev.db select * from users`.
-
-## C#
-
-[roslyn.nvim](https://github.com/seblyng/roslyn.nvim) finds the `.sln`/`.slnx`/`.csproj` and starts Roslyn (installed by Mason). Use `:Roslyn target` to switch solutions. Formatting uses `csharpier`.
-
-**New files.** When you create an empty `.cs` file inside a project (`:e Foo.cs` or `a` in the explorer), it gets a file-scoped namespace and a class named after the file:
-
-```cs
-namespace MyApp.Features.Todos;
-
-public class CreateTodo
-{
-}
-```
-
-The namespace is built from `<RootNamespace>` (taken from the `.csproj`, then `Directory.Build.props`, then the project name), followed by the folders down to the file. Files outside a project and `Program.cs` are left alone.
-
-**Snippets** (`snippets/csharp.json`; type names default to the file name):
-
-| Prefix | Creates |
-| --- | --- |
-| `class` / `sclass` / `struct` | class / static class / struct |
-| `enum` / `interface` | enum / interface |
-| `record` / `rstruct` | positional record / readonly record struct |
-| `vslice` / `vs` / `vertical` | vertical slice: static class with `Request`, `Response`, `MapEndpoint` and `Handler` |
-| `ctor` | constructor |
-| `prop` / `propg` | auto property / get-only property |
-| `method` / `amethod` | method / async method |
-| `foreach` / `try` / `cw` | loop / try-catch / `Console.WriteLine` |
 
 ## Go
 

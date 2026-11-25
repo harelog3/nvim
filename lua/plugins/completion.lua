@@ -46,15 +46,6 @@ require("blink.cmp").setup({
 			plsql = { "dadbod", "snippets", "buffer" },
 		},
 		providers = {
-			snippets = {
-				opts = {
-					-- our snippets/csharp.json replaces friendly-snippets' C# set
-					-- (same prefixes, but ours use the file name)
-					filter_snippets = function(_, file)
-						return not file:match("friendly%-snippets.*/csharp/csharp%.json$")
-					end,
-				},
-			},
 			lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
 			dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
 		},

@@ -39,7 +39,6 @@ vim.pack.add({
 	gh("neovim/nvim-lspconfig"),
 	gh("mason-org/mason.nvim"),
 	gh("folke/lazydev.nvim"),
-	gh("seblyng/roslyn.nvim"),
 
 	-- completion (stable v1: prebuilt fuzzy binary, no cargo builds)
 	gh("rafamadriz/friendly-snippets"),

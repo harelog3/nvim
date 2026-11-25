@@ -8,9 +8,6 @@ require("lazydev").setup({
 	},
 })
 
--- C#: roslyn.nvim picks the .sln/.csproj and enables the "roslyn" client
-require("roslyn").setup({ filewatching = "roslyn" })
-
 vim.diagnostic.config({
 	signs = {
 		text = {

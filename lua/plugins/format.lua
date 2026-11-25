@@ -33,7 +33,6 @@ require("conform").setup({
 		markdown = { "prettierd", "prettier", stop_after_first = true },
 		yaml = { "prettierd", "prettier", stop_after_first = true },
 		go = { "goimports", "gofmt" },
-		cs = { "csharpier" },
 		sql = { "sql_formatter" },
 	},
 	format_on_save = function(bufnr)

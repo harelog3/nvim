@@ -171,5 +171,4 @@ return {
 	"bashls",
 	"fish_lsp",
 	"oxfmt",
-	-- C# is handled by roslyn.nvim (see lsp/init.lua)
 }
