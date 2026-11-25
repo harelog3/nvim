@@ -1,0 +1,37 @@
+{
+  "If err": {
+    "prefix": "iferr",
+    "description": "if err != nil { return err }",
+    "body": ["if err != nil {", "\treturn ${1:err}", "}"]
+  },
+  "If err wrap": {
+    "prefix": "errw",
+    "description": "if err != nil, wrap it with fmt.Errorf %w",
+    "body": ["if err != nil {", "\treturn fmt.Errorf(\"${1:doing x}: %w\", err)", "}"]
+  },
+  "Call and check err": {
+    "prefix": "errv",
+    "description": "v, err := call(); if err != nil { return err }",
+    "body": ["${1:v}, err := ${2:call}()", "if err != nil {", "\treturn ${3:err}", "}", "$0"]
+  },
+  "HTTP handler func": {
+    "prefix": "hfn",
+    "description": "func name(w http.ResponseWriter, r *http.Request)",
+    "body": ["func ${1:name}(w http.ResponseWriter, r *http.Request) {", "\t$0", "}"]
+  },
+  "Route (Go 1.22+)": {
+    "prefix": "route",
+    "description": "mux.HandleFunc(\"METHOD /path\", handler)",
+    "body": ["${1:mux}.HandleFunc(\"${2|GET,POST,PUT,PATCH,DELETE|} ${3:/}\", ${4:handler})"]
+  },
+  "Subtest": {
+    "prefix": "trun",
+    "description": "t.Run(name, func(t *testing.T) { ... })",
+    "body": ["t.Run(${1:\"name\"}, func(t *testing.T) {", "\t$0", "})"]
+  },
+  "Func with context": {
+    "prefix": "ctxf",
+    "description": "func Name(ctx context.Context, ...) error",
+    "body": ["func ${1:Name}(ctx context.Context$2) error {", "\t$0", "}"]
+  }
+}

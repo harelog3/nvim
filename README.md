@@ -174,6 +174,24 @@ The namespace is built from `<RootNamespace>` (taken from the `.csproj`, then `D
 | `method` / `amethod` | method / async method |
 | `foreach` / `try` / `cw` | loop / try-catch / `Console.WriteLine` |
 
+## Go
+
+gopls handles completion, imports and formatting (goimports). Completion also suggests packages you haven't imported yet if they are already in the module cache (`~/go/pkg/mod`).
+
+**Snippets** (`snippets/go.json`, on top of friendly-snippets' Go set: `ir`, `fp`, `tys`, `forr`, `tdt`…):
+
+| Prefix | Creates |
+| --- | --- |
+| `iferr` | `if err != nil { return err }` |
+| `errw` | `if err != nil { return fmt.Errorf("…: %w", err) }` |
+| `errv` | `v, err := call()` plus the check |
+| `hfn` | `func name(w http.ResponseWriter, r *http.Request)` |
+| `route` | `mux.HandleFunc("GET /path", handler)` (Go 1.22+ routing) |
+| `trun` | `t.Run("name", func(t *testing.T) { … })` |
+| `ctxf` | `func Name(ctx context.Context) error` |
+
+**Postfix completions** (built into gopls, shown with a `!`): type an expression, then `.` and pick one. `err.iferr!` writes `if err != nil { return 0, … }` with the right zero values for the function's returns. `err.ifnotnil!` gives an empty `if err != nil` block. Others: `x.print!`, `items.range!`, `s.append!`, `x.var!`, `m.keys!`, `s.len!`.
+
 ## Troubleshooting
 
 - **Completion stops working.** blink.cmp is pinned to the stable `1.*` releases, which use a prebuilt fuzzy binary. Check `:checkhealth blink.cmp`, then look at `~/.local/state/nvim/blink.cmp.log`.
