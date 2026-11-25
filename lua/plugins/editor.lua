@@ -53,6 +53,7 @@ miniclue.setup({
 		{ mode = "n", keys = "<Leader>c", desc = "+code" },
 		{ mode = "n", keys = "<Leader>q", desc = "+quit" },
 		{ mode = "n", keys = "<Leader>u", desc = "+toggles" },
+		{ mode = "n", keys = "<Leader>n", desc = "+notes" },
 		miniclue.gen_clues.builtin_completion(),
 		miniclue.gen_clues.g(),
 		miniclue.gen_clues.marks(),

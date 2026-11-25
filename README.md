@@ -93,6 +93,16 @@ Leader is `<Space>`. Press `<leader>` and wait to see hints (mini.clue).
 
 To jump straight to a file, the pickers (`<leader>t…`) are faster.
 
+**Notes** (`~/Documents/learning/notes`)
+
+| Key | Action |
+| --- | --- |
+| `<leader>nn` | new note: asks for a title and opens `<title-slug>.md` in a floating window (an existing note opens at the end) |
+| `<leader>nf` / `<leader>ns` | find / grep notes |
+| `<leader>nh` | notification history |
+
+In the note window, `q` saves and closes. Leaving the window also saves.
+
 **LSP**
 
 | Key | Action |

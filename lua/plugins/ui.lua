@@ -191,9 +191,19 @@ map("<leader>t.", P("resume"), "Resume last picker")
 map("<leader>tl", P("lsp_symbols"), "Document symbols")
 map("<leader>tL", P("lsp_workspace_symbols"), "Workspace symbols")
 
-map("<leader>n", function()
+map("<leader>nh", function()
 	Snacks.notifier.show_history()
 end, "Notification history")
+
+-- Learning notes (~/Documents/learning/notes)
+local notes = function(fn)
+	return function()
+		require("core.notes")[fn]()
+	end
+end
+map("<leader>nn", notes("new"), "New note")
+map("<leader>nf", notes("find"), "Find notes")
+map("<leader>ns", notes("grep"), "Grep notes")
 
 ---------------------------------------------------------------------------
 -- Markdown
