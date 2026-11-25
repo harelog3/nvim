@@ -67,33 +67,49 @@ local function is_empty(buf)
 	return #lines == 0 or (#lines == 1 and lines[1] == "")
 end
 
-vim.api.nvim_create_autocmd({ "BufNewFile", "BufReadPost" }, {
+-- LSP code actions such as "Move type to file" create an empty file, load it
+-- in the background (bufload, which runs autocmds in a hidden "autocmd"
+-- window) and only then insert the moved class. So: ignore that hidden
+-- window, and decide on the next tick, once the whole edit has been applied.
+local function fill(buf, file)
+	if not vim.api.nvim_buf_is_valid(buf) or vim.api.nvim_get_current_buf() ~= buf then
+		return
+	end
+	if vim.b[buf].csharp_template_checked then
+		return
+	end
+	vim.b[buf].csharp_template_checked = true
+	local name = vim.fs.basename(file)
+	if skip_names[name] or not is_empty(buf) then
+		return
+	end
+	local ns = namespace_for(file)
+	if not ns then
+		return
+	end
+	local class = sanitize(vim.fn.fnamemodify(name, ":r"))
+	vim.api.nvim_buf_set_lines(buf, 0, -1, false, {
+		"namespace " .. ns .. ";",
+		"",
+		"public class " .. class,
+		"{",
+		"    ",
+		"}",
+	})
+	vim.api.nvim_win_set_cursor(0, { 5, 4 })
+	vim.cmd.startinsert({ bang = true })
+end
+
+vim.api.nvim_create_autocmd("BufWinEnter", {
 	group = vim.api.nvim_create_augroup("csharp_template", { clear = true }),
 	pattern = "*.cs",
 	callback = function(args)
-		local file = vim.fs.normalize(vim.fn.fnamemodify(args.file, ":p"))
-		local name = vim.fs.basename(file)
-		if skip_names[name] or not is_empty(args.buf) then
+		if vim.fn.win_gettype() == "autocmd" then
 			return
 		end
-		local ns = namespace_for(file)
-		if not ns then
-			return
-		end
-		local class = sanitize(vim.fn.fnamemodify(name, ":r"))
-		vim.api.nvim_buf_set_lines(args.buf, 0, -1, false, {
-			"namespace " .. ns .. ";",
-			"",
-			"public class " .. class,
-			"{",
-			"    ",
-			"}",
-		})
+		local buf, file = args.buf, vim.fs.normalize(vim.fn.fnamemodify(args.file, ":p"))
 		vim.schedule(function()
-			if vim.api.nvim_get_current_buf() == args.buf then
-				vim.api.nvim_win_set_cursor(0, { 5, 4 })
-				vim.cmd.startinsert({ bang = true })
-			end
+			fill(buf, file)
 		end)
 	end,
 })
