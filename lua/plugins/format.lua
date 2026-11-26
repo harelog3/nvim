@@ -7,10 +7,20 @@ require("conform").setup({
 		biome = { require_cwd = true },
 		oxfmt = { require_cwd = true },
 		sql_formatter = {
-			-- sqlite dialect by default; a project .sql-formatter.json wins
+			-- a project .sql-formatter.json wins; otherwise the dialect follows the
+			-- buffer's connection (b:db or the first vim.g.dbs), sqlite by default
 			prepend_args = function(_, ctx)
 				if vim.fs.find(".sql-formatter.json", { upward = true, path = ctx.dirname })[1] then
 					return {}
+				end
+				local url = vim.b[ctx.buf].db or (vim.g.dbs and vim.g.dbs[1] and vim.g.dbs[1].url) or ""
+				if type(url) ~= "string" then
+					url = ""
+				end
+				if url:match("^postgres") then
+					return { "-l", "postgresql" }
+				elseif url:match("^mysql") or url:match("^mariadb") then
+					return { "-l", "mysql" }
 				end
 				return { "-l", "sqlite" }
 			end,

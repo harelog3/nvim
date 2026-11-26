@@ -3,10 +3,20 @@
 -- Connections: per project in .nvim.lua (loaded thanks to 'exrc'):
 --     vim.g.dbs = {
 --       { name = "dev", url = "sqlite:" .. vim.fn.getcwd() .. "/dev.db" },
+--       -- docker compose postgres:
+--       -- { name = "app", url = "postgres://app:app@localhost:5432/app" },
 --     }
 -- or add them from the UI with <leader>D then "A".
 --
--- In a query buffer: write SQL and run it with <leader>S (whole file or selection).
+-- Any .sql file is connected to the first entry of vim.g.dbs, so completion
+-- knows your tables/columns and <leader>S runs there (whole file or selection).
+-- Postgres needs the psql client: brew install libpq
+
+-- libpq is keg-only; make psql visible even if the shell PATH doesn't have it
+local libpq = "/opt/homebrew/opt/libpq/bin"
+if vim.fn.executable("psql") == 0 and vim.uv.fs_stat(libpq) then
+	vim.env.PATH = libpq .. ":" .. vim.env.PATH
+end
 
 vim.g.db_ui_use_nerd_fonts = 1
 vim.g.db_ui_show_database_icon = 1
@@ -29,5 +39,9 @@ vim.api.nvim_create_autocmd("FileType", {
 			{ buffer = args.buf, desc = "Run query" }
 		)
 		vim.bo[args.buf].shiftwidth = 2
+		local first = vim.g.dbs and vim.g.dbs[1]
+		if vim.b[args.buf].db == nil and first and first.url then
+			vim.b[args.buf].db = first.url
+		end
 	end,
 })

@@ -139,8 +139,26 @@ In the note window, `q` saves and closes. Leaving the window also saves.
 
    Keep `.nvim.lua` out of git if it contains credentials (it is in this repo's `.gitignore`).
 2. `<leader>D` toggles the DB UI. Open a connection, then a table (it lists helpers such as *List*, *Columns* and *Indexes*), or create a new query buffer.
-3. In a `.sql` buffer, `<leader>S` runs the whole file or the selection. Completion suggests tables and columns from the live connection.
-4. On save, SQL is formatted with `sql-formatter` using the SQLite dialect. Add `.sql-formatter.json` to the project to change that.
+3. Every `.sql` file is connected to the first entry of `vim.g.dbs`, so completion suggests the real tables and columns, and `<leader>S` runs the whole file or the selection there.
+4. On save, SQL is formatted with `sql-formatter`. The dialect follows the connection (PostgreSQL, MySQL, otherwise SQLite). Add `.sql-formatter.json` to the project to override it.
+
+**Postgres in docker compose.** Install the client once with `brew install libpq` (no server needed; this config adds its `bin` to the PATH if `psql` is missing). Then:
+
+```yaml
+# docker-compose.yml
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: app }
+    ports: ["5432:5432"]
+```
+
+```lua
+-- .nvim.lua
+vim.g.dbs = { { name = "app", url = "postgres://app:app@localhost:5432/app" } }
+```
+
+Run `docker compose up -d`, open Neovim, and any `.sql` file (migrations, sqlc queries) completes against that database. SQL inside Go strings gets no completion, so keep queries in `.sql` files (sqlc or `//go:embed`).
 
 Without the UI: `:DB sqlite:dev.db select * from users`.
 
