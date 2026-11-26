@@ -16,6 +16,7 @@ local ensure_installed = {
 	"yaml-language-server",
 	"emmet-language-server",
 	"gopls",
+	"postgres-language-server",
 	"python-lsp-server",
 	"clangd",
 	"bash-language-server",
@@ -35,7 +36,6 @@ local ensure_installed = {
 	"prettier",
 	"stylua",
 	"goimports",
-	"sql-formatter",
 }
 
 require("mason").setup({

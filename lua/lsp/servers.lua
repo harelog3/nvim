@@ -150,6 +150,7 @@ return {
 	"rust_analyzer",
 	"zls",
 	"prisma_next",
+	"postgres_lsp", -- only in projects with postgres-language-server.jsonc
 
 	-- web
 	"html",

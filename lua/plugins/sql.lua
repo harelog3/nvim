@@ -25,6 +25,8 @@ vim.g.db_ui_winwidth = 40
 vim.g.db_ui_auto_execute_table_helpers = 1
 vim.g.db_ui_execute_on_save = 0
 vim.g.db_ui_save_location = vim.fn.stdpath("data") .. "/db_ui"
+-- no "Connecting to db..." echo: with cmdheight=0 it causes a hit-enter prompt
+vim.g.vim_dadbod_completion_disable_notifications = 1
 
 vim.keymap.set("n", "<leader>D", "<cmd>DBUIToggle<CR>", { desc = "Database UI" })
 

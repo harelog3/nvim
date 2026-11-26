@@ -140,7 +140,7 @@ In the note window, `q` saves and closes. Leaving the window also saves.
    Keep `.nvim.lua` out of git if it contains credentials (it is in this repo's `.gitignore`).
 2. `<leader>D` toggles the DB UI. Open a connection, then a table (it lists helpers such as *List*, *Columns* and *Indexes*), or create a new query buffer.
 3. Every `.sql` file is connected to the first entry of `vim.g.dbs`, so completion suggests the real tables and columns, and `<leader>S` runs the whole file or the selection there.
-4. On save, SQL is formatted with `sql-formatter`. The dialect follows the connection (PostgreSQL, MySQL, otherwise SQLite). Add `.sql-formatter.json` to the project to override it.
+4. SQL is not formatted on save.
 
 **Postgres in docker compose.** Install the client once with `brew install libpq` (no server needed; this config adds its `bin` to the PATH if `psql` is missing). Then:
 
@@ -154,9 +154,18 @@ services:
 ```
 
 ```lua
--- .nvim.lua
+-- .nvim.lua (completion + running queries)
 vim.g.dbs = { { name = "app", url = "postgres://app:app@localhost:5432/app" } }
 ```
+
+```jsonc
+// postgres-language-server.jsonc (diagnostics)
+{
+  "db": { "host": "localhost", "port": 5432, "username": "app", "password": "app", "database": "app" }
+}
+```
+
+With that file, [postgres-language-server](https://pg-language-server.com) (installed by Mason) starts in the project. It reports syntax errors as you type and, using the connection, unknown tables or columns and type errors. It also lints migrations. It only starts where that file exists. Keep both files out of git if they hold real credentials.
 
 Run `docker compose up -d`, open Neovim, and any `.sql` file (migrations, sqlc queries) completes against that database. SQL inside Go strings gets no completion, so keep queries in `.sql` files (sqlc or `//go:embed`).
 
