@@ -99,7 +99,7 @@ Snacks.setup({
 			grep = { hidden = false, ignored = false },
 			files = { hidden = true },
 
-			-- File tree in the style of VS Code + Monokai Pro icons: a dim ▸/▾ in place of
+			-- Minimal file tree: a dim ▸/▾ in place of
 			-- folder icons, plain folder names, indentation without guide lines.
 			explorer = {
 				hidden = true,
@@ -112,7 +112,7 @@ Snacks.setup({
 				},
 				icons = {
 					tree = { vertical = "  ", middle = "  ", last = "  " },
-					-- VS Code-like letters on the right; ignored files are only dimmed
+					-- git status as letters on the right; ignored files are only dimmed
 					git = {
 						modified = "M",
 						added = "A",

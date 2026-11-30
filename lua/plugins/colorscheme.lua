@@ -1,87 +1,48 @@
--- Catppuccin: Latte when macOS is light, Mocha when dark (also inside tmux).
+-- tokyodark (dark only). Ghostty and tmux use the same palette.
 
-require("catppuccin").setup({
-	flavour = "auto", -- follows vim.o.background
-	background = { light = "latte", dark = "mocha" },
+require("tokyodark").setup({
 	transparent_background = false,
-	-- code should never look like plain text: italics for keywords/flow/params,
+	gamma = 1.00,
+	terminal_colors = true,
+	-- code should never look like plain text: italics for keywords/params,
 	-- bold for functions/types/constants
 	styles = {
-		comments = { "italic" },
-		conditionals = { "italic" },
-		loops = { "italic" },
-		keywords = { "italic" },
-		functions = { "bold" },
-		types = { "bold" },
-		booleans = { "bold" },
-		numbers = {},
-		strings = {},
+		comments = { italic = true },
+		keywords = { italic = true },
+		identifiers = {},
+		functions = { bold = true },
 		variables = {},
-		properties = {},
-		operators = {},
-		miscs = {},
 	},
-	custom_highlights = function(c)
-		local italic = { italic = true }
+	custom_highlights = function(_, p)
 		return {
+			-- types
+			Type = { fg = p.blue, bold = true },
+			["@type"] = { fg = p.blue, bold = true },
+			["@type.builtin"] = { fg = p.blue, italic = true },
+			["@lsp.type.type"] = { fg = p.blue, bold = true },
+			["@lsp.type.class"] = { fg = p.blue, bold = true },
+			["@lsp.type.interface"] = { fg = p.blue, bold = true },
+			["@lsp.type.struct"] = { fg = p.blue, bold = true },
 			-- parameters (treesitter + LSP semantic tokens)
-			["@variable.parameter"] = italic,
-			["@lsp.type.parameter"] = italic,
+			["@variable.parameter"] = { fg = p.fg, italic = true },
+			["@lsp.type.parameter"] = { fg = p.fg, italic = true },
 			-- this / self / super
-			["@variable.builtin"] = { fg = c.red, italic = true },
-			-- constants and enum members
-			["@constant"] = { fg = c.peach, bold = true },
-			["@lsp.type.enumMember"] = { fg = c.teal, bold = true },
+			["@variable.builtin"] = { fg = p.red, italic = true },
+			-- constants, booleans and enum members
+			["@constant"] = { fg = p.orange, bold = true },
+			["@lsp.type.enumMember"] = { fg = p.cyan, bold = true },
 			["@lsp.mod.readonly"] = {},
+			Boolean = { fg = p.orange, bold = true },
 			-- decorators / attributes / JSX tags
-			["@attribute"] = { fg = c.yellow, italic = true },
-			["@tag.attribute"] = { fg = c.yellow, italic = true },
-			["@tag"] = { fg = c.mauve, bold = true },
-			["@tag.builtin"] = { fg = c.blue },
+			["@attribute"] = { fg = p.yellow, italic = true },
+			["@tag.attribute"] = { fg = p.yellow, italic = true },
+			["@tag"] = { fg = p.purple, bold = true },
+			["@tag.builtin"] = { fg = p.blue },
 			-- module / namespace names
-			["@module"] = { fg = c.lavender, italic = true },
-			["@lsp.type.namespace"] = { fg = c.lavender, italic = true },
+			["@module"] = { fg = p.yellow, italic = true },
+			["@lsp.type.namespace"] = { fg = p.yellow, italic = true },
 		}
 	end,
 })
 
--- Ask macOS for the current appearance (works the same inside and outside tmux)
-local function system_background(cb)
-	if vim.fn.has("mac") == 0 then
-		return cb(nil)
-	end
-	vim.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true }, function(res)
-		cb((res.stdout or ""):match("Dark") and "dark" or "light")
-	end)
-end
-
-local function apply(bg)
-	if bg and vim.o.background ~= bg then
-		vim.o.background = bg
-	end
-	if not (vim.g.colors_name or ""):match("^catppuccin") or bg then
-		vim.cmd.colorscheme("catppuccin")
-	end
-end
-
--- startup: wait briefly for the answer so there is no flash of the wrong theme
-local done, startup_bg = false, nil
-system_background(function(bg)
-	startup_bg, done = bg, true
-end)
-vim.wait(300, function()
-	return done
-end, 10)
-apply(startup_bg)
-
--- re-check whenever Neovim regains focus (e.g. after macOS switched at sunset)
-vim.api.nvim_create_autocmd("FocusGained", {
-	group = vim.api.nvim_create_augroup("auto_background", { clear = true }),
-	callback = function()
-		system_background(vim.schedule_wrap(function(bg)
-			if bg and bg ~= vim.o.background then
-				apply(bg)
-			end
-		end))
-	end,
-})
+vim.cmd.colorscheme("tokyodark")

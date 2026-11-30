@@ -2,7 +2,7 @@
 
 A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, Svelte/Solid and SQL (SQLite first).
 
-Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches between light and dark with the macOS appearance, checked at startup and whenever Neovim regains focus, so it also works inside tmux. The statusline is custom and uses no plugin.
+Theme: **[tokyodark](https://github.com/tiagovla/tokyodark.nvim)** (dark only), with bold functions and types and italic keywords and parameters. The statusline is custom and uses no plugin.
 
 ## Requirements
 
@@ -39,8 +39,7 @@ init.lua
 lua/core/       options, keymaps, autocmds, statusline
 lua/plugins/    init.lua (vim.pack.add) + one file per area
 lua/lsp/        init.lua (diagnostics, keymaps), servers.lua (overrides), mason.lua
-lua/vscode_init.lua   used when running inside VS Code (vscode-neovim)
-snippets/       extra VS Code-style snippets
+snippets/       extra snippets (JSON)
 ```
 
 ## Keymaps
@@ -76,7 +75,7 @@ Leader is `<Space>`. Press `<leader>` and wait to see hints (mini.clue).
 | `<leader>tc` | config files |
 | `<leader>t.` | resume last picker |
 
-**Files (Snacks explorer)**: `<leader>e` or `<leader>pv` opens the file tree on the right and reveals the current file (`nvim .` opens it too). It is styled like VS Code: `▸`/`▾` before folders and no guide lines.
+**Files (Snacks explorer)**: `<leader>e` or `<leader>pv` opens the file tree on the right and reveals the current file (`nvim .` opens it too). It is minimal: `▸`/`▾` before folders and no guide lines.
 
 | Key | Action |
 | --- | --- |
