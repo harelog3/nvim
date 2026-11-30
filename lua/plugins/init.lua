@@ -20,7 +20,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
 	-- colorscheme
-	gh("tiagovla/tokyodark.nvim"),
+	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
 
 	-- core libs / ui
 	{ src = gh("nvim-mini/mini.nvim"), version = "stable" },

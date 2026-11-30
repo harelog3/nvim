@@ -2,7 +2,7 @@
 
 A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, Svelte/Solid and SQL (SQLite first).
 
-Theme: **[tokyodark](https://github.com/tiagovla/tokyodark.nvim)** (dark only), with bold functions and types and italic keywords and parameters. The statusline is custom and uses no plugin.
+Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches between light and dark with the macOS appearance, checked at startup and whenever Neovim regains focus, so it also works inside tmux. The statusline is custom and uses no plugin.
 
 ## Requirements
 
