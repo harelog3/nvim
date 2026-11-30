@@ -56,16 +56,9 @@ Leader is `<Space>`. Press `<leader>` and wait to see hints (mini.clue).
 | `<leader>h/j/k/l` | move between windows |
 | `<S-Arrows>` | resize |
 | `<leader>qw` / `<leader>qb` | close window / buffer |
-| `Cmd+Ñ` / `Cmd+B` / `<C-/>` | toggle the terminal (`2<C-/>` for a second one, `<Esc><Esc>` for normal mode) |
+| `<leader>ot` | open / hide the terminal (`2<leader>ot` for a second one; from inside, `<Esc><Esc>` first, then `<leader>ot` or `q`) |
 | `gsa` `gsd` `gsr` | add / delete / replace surrounding |
 | `J` / `K` (visual) | move lines |
-
-`Cmd` does not get through tmux, so Ghostty sends `<F12>` instead. In its config:
-
-```
-keybind = cmd+ñ=text:\x1b[24~
-keybind = cmd+b=text:\x1b[24~
-```
 
 **Find (pickers)**
 

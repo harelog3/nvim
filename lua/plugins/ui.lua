@@ -195,8 +195,8 @@ map("<leader>nh", function()
 	Snacks.notifier.show_history()
 end, "Notification history")
 
--- Integrated terminal. Ghostty sends <F12> for cmd+ñ / cmd+b (see README);
--- <C-/> arrives as <C-_> in some terminals. A count picks another terminal.
+-- Integrated terminal. A count picks another one (2<leader>ot).
+-- From inside: <Esc><Esc>, then <leader>ot or q to hide it.
 local function toggle_terminal()
 	local info = vim.b.snacks_terminal
 	if info and info.cmd then
@@ -212,11 +212,16 @@ local function toggle_terminal()
 		end
 	end
 	-- options go here, not in setup(): those would also apply to lazygit
-	Snacks.terminal.toggle(nil, { win = { position = "bottom", height = 0.3 } })
+	Snacks.terminal.toggle(nil, {
+		win = {
+			position = "bottom",
+			height = 0.3,
+			-- Snacks' own double <Esc> only leaves terminal mode on the next key
+			keys = { term_normal = { "<Esc><Esc>", "<C-\\><C-n>", mode = "t", desc = "Normal mode" } },
+		},
+	})
 end
-vim.keymap.set({ "n", "i", "t" }, "<F12>", toggle_terminal, { desc = "Terminal" })
-vim.keymap.set({ "n", "t" }, "<C-/>", toggle_terminal, { desc = "Terminal" })
-vim.keymap.set({ "n", "t" }, "<C-_>", toggle_terminal, { desc = "Terminal" })
+map("<leader>ot", toggle_terminal, "Open / hide terminal")
 
 -- Learning notes (~/Documents/learning/notes)
 local notes = function(fn)
