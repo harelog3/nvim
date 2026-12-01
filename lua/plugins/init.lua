@@ -20,7 +20,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
 	-- colorscheme
-	{ src = gh("rose-pine/neovim"), name = "rose-pine" },
+	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
 
 	-- core libs / ui
 	{ src = gh("nvim-mini/mini.nvim"), version = "stable" },

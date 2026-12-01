@@ -1,62 +1,64 @@
--- Rosé Pine: Dawn when macOS is light, Main when dark (also inside tmux).
+-- Catppuccin: Latte when macOS is light, Mocha when dark (also inside tmux).
 
-require("rose-pine").setup({
-	variant = "auto", -- follows vim.o.background
-	dark_variant = "main",
-	styles = { bold = true, italic = true, transparency = true },
+require("catppuccin").setup({
+	flavour = "auto", -- follows vim.o.background
+	background = { light = "latte", dark = "mocha" },
+	transparent_background = true, -- Ghostty blur shows through; popups stay solid (below)
+	float = { transparent = false, solid = false },
 	-- code should never look like plain text: italics for keywords/flow/params,
 	-- bold for functions/types/constants
-	highlight_groups = {
-		-- only the editor is transparent (Ghostty blur); popups stay solid
-		NormalFloat = { bg = "surface" },
-		FloatBorder = { fg = "muted", bg = "surface" },
-		FloatTitle = { fg = "foam", bg = "surface", bold = true },
-		Pmenu = { fg = "subtle", bg = "surface" },
-		PmenuKind = { fg = "foam", bg = "surface" },
-		PmenuExtra = { fg = "text", bg = "surface" },
-		BlinkCmpMenu = { fg = "subtle", bg = "surface" },
-		BlinkCmpMenuBorder = { fg = "muted", bg = "surface" },
-		BlinkCmpDoc = { bg = "surface" },
-		BlinkCmpDocBorder = { fg = "muted", bg = "surface" },
-		BlinkCmpSignatureHelp = { bg = "surface" },
-		BlinkCmpSignatureHelpBorder = { fg = "muted", bg = "surface" },
-		Comment = { italic = true },
-		Keyword = { italic = true },
-		Conditional = { italic = true },
-		Repeat = { italic = true },
-		["@keyword"] = { italic = true },
-		["@keyword.conditional"] = { italic = true },
-		["@keyword.repeat"] = { italic = true },
-		["@keyword.return"] = { italic = true },
-		["@keyword.import"] = { italic = true },
-		["@keyword.function"] = { italic = true },
-		Function = { bold = true },
-		["@function"] = { bold = true },
-		["@function.call"] = { bold = true },
-		["@function.method"] = { bold = true },
-		["@function.method.call"] = { bold = true },
-		Type = { bold = true },
-		["@type"] = { bold = true },
-		["@type.builtin"] = { bold = true },
-		Boolean = { bold = true },
-		["@boolean"] = { bold = true },
-		-- parameters (treesitter + LSP semantic tokens)
-		["@variable.parameter"] = { italic = true },
-		["@lsp.type.parameter"] = { italic = true },
-		-- this / self / super
-		["@variable.builtin"] = { fg = "love", italic = true },
-		-- constants and enum members
-		["@constant"] = { fg = "gold", bold = true },
-		["@lsp.type.enumMember"] = { fg = "foam", bold = true },
-		-- decorators / attributes / JSX tags
-		["@attribute"] = { fg = "gold", italic = true },
-		["@tag.attribute"] = { fg = "gold", italic = true },
-		["@tag"] = { fg = "iris", bold = true },
-		["@tag.builtin"] = { fg = "foam" },
-		-- module / namespace names
-		["@module"] = { fg = "iris", italic = true },
-		["@lsp.type.namespace"] = { fg = "iris", italic = true },
+	styles = {
+		comments = { "italic" },
+		conditionals = { "italic" },
+		loops = { "italic" },
+		keywords = { "italic" },
+		functions = { "bold" },
+		types = { "bold" },
+		booleans = { "bold" },
+		numbers = {},
+		strings = {},
+		variables = {},
+		properties = {},
+		operators = {},
+		miscs = {},
 	},
+	custom_highlights = function(c)
+		local italic = { italic = true }
+		local solid = { bg = c.mantle }
+		local border = { fg = c.overlay0, bg = c.mantle }
+		return {
+			-- only the editor is transparent; popups stay solid
+			NormalFloat = solid,
+			FloatBorder = border,
+			FloatTitle = { fg = c.blue, bg = c.mantle, bold = true },
+			Pmenu = { fg = c.overlay2, bg = c.mantle },
+			PmenuKind = { fg = c.blue, bg = c.mantle },
+			PmenuExtra = { fg = c.text, bg = c.mantle },
+			BlinkCmpMenu = { fg = c.overlay2, bg = c.mantle },
+			BlinkCmpMenuBorder = border,
+			BlinkCmpDoc = solid,
+			BlinkCmpDocBorder = border,
+			BlinkCmpSignatureHelp = solid,
+			BlinkCmpSignatureHelpBorder = border,
+			-- parameters (treesitter + LSP semantic tokens)
+			["@variable.parameter"] = italic,
+			["@lsp.type.parameter"] = italic,
+			-- this / self / super
+			["@variable.builtin"] = { fg = c.red, italic = true },
+			-- constants and enum members
+			["@constant"] = { fg = c.peach, bold = true },
+			["@lsp.type.enumMember"] = { fg = c.teal, bold = true },
+			["@lsp.mod.readonly"] = {},
+			-- decorators / attributes / JSX tags
+			["@attribute"] = { fg = c.yellow, italic = true },
+			["@tag.attribute"] = { fg = c.yellow, italic = true },
+			["@tag"] = { fg = c.mauve, bold = true },
+			["@tag.builtin"] = { fg = c.blue },
+			-- module / namespace names
+			["@module"] = { fg = c.lavender, italic = true },
+			["@lsp.type.namespace"] = { fg = c.lavender, italic = true },
+		}
+	end,
 })
 
 -- Ask macOS for the current appearance (works the same inside and outside tmux)
@@ -73,8 +75,8 @@ local function apply(bg)
 	if bg and vim.o.background ~= bg then
 		vim.o.background = bg
 	end
-	if not (vim.g.colors_name or ""):match("^rose%-pine") or bg then
-		vim.cmd.colorscheme("rose-pine")
+	if not (vim.g.colors_name or ""):match("^catppuccin") or bg then
+		vim.cmd.colorscheme("catppuccin")
 	end
 end
 
