@@ -3,10 +3,23 @@
 require("rose-pine").setup({
 	variant = "auto", -- follows vim.o.background
 	dark_variant = "main",
-	styles = { bold = true, italic = true, transparency = false },
+	styles = { bold = true, italic = true, transparency = true },
 	-- code should never look like plain text: italics for keywords/flow/params,
 	-- bold for functions/types/constants
 	highlight_groups = {
+		-- only the editor is transparent (Ghostty blur); popups stay solid
+		NormalFloat = { bg = "surface" },
+		FloatBorder = { fg = "muted", bg = "surface" },
+		FloatTitle = { fg = "foam", bg = "surface", bold = true },
+		Pmenu = { fg = "subtle", bg = "surface" },
+		PmenuKind = { fg = "foam", bg = "surface" },
+		PmenuExtra = { fg = "text", bg = "surface" },
+		BlinkCmpMenu = { fg = "subtle", bg = "surface" },
+		BlinkCmpMenuBorder = { fg = "muted", bg = "surface" },
+		BlinkCmpDoc = { bg = "surface" },
+		BlinkCmpDocBorder = { fg = "muted", bg = "surface" },
+		BlinkCmpSignatureHelp = { bg = "surface" },
+		BlinkCmpSignatureHelpBorder = { fg = "muted", bg = "surface" },
 		Comment = { italic = true },
 		Keyword = { italic = true },
 		Conditional = { italic = true },
