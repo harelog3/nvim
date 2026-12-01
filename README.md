@@ -39,6 +39,7 @@ init.lua
 lua/core/       options, keymaps, autocmds, statusline
 lua/plugins/    init.lua (vim.pack.add) + one file per area
 lua/lsp/        init.lua (diagnostics, keymaps), servers.lua (overrides), mason.lua
+lua/vscode_init.lua   used when running inside VS Code (vscode-neovim)
 snippets/       extra snippets (JSON)
 ```
 

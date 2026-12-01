@@ -1,4 +1,4 @@
--- Plain keymaps (no plugins needed)
+-- Editor-agnostic keymaps (also loaded by vscode_init.lua)
 local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
 
