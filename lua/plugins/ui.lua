@@ -108,7 +108,7 @@ Snacks.setup({
 				auto_close = false,
 				layout = {
 					auto_hide = { "input" }, -- just the tree; `/` shows the filter
-					layout = { position = "right", width = 50, min_width = 40 },
+					layout = { position = "right", width = 60, min_width = 45 },
 				},
 				icons = {
 					tree = { vertical = "  ", middle = "  ", last = "  " },
