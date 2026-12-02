@@ -53,6 +53,12 @@ vim.pack.add({
 	gh("kristijanhusak/vim-dadbod-completion"),
 }, { confirm = false })
 
+-- C#/.NET: installed, but only loaded on C# files (see plugins/dotnet.lua)
+vim.pack.add({
+	gh("nvim-lua/plenary.nvim"),
+	gh("GustavEikaas/easy-dotnet.nvim"),
+}, { confirm = false, load = function() end })
+
 require("plugins.colorscheme")
 require("plugins.ui")
 require("plugins.editor")
@@ -61,3 +67,4 @@ require("plugins.git")
 require("plugins.completion")
 require("plugins.format")
 require("plugins.sql")
+require("plugins.dotnet")

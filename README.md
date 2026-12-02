@@ -1,6 +1,6 @@
 # Neovim config
 
-A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, Svelte/Solid and SQL (SQLite first).
+A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, C#/.NET, Svelte/Solid and SQL (SQLite first).
 
 Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches between light and dark with the macOS appearance, checked at startup and whenever Neovim regains focus, so it also works inside tmux. The statusline is custom and uses no plugin.
 
@@ -15,6 +15,7 @@ Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches bet
 | A [Nerd Font](https://www.nerdfonts.com/) | icons |
 | node (and optionally bun) | JS/TS language servers, prettier |
 | go | gopls, goimports |
+| .NET SDK + `EasyDotnet` and `roslyn-language-server` global tools | C# (see below) |
 | sqlite3 | SQL with dadbod |
 | [lazygit](https://github.com/jesseduffield/lazygit) | `<leader>gg` |
 
@@ -189,6 +190,35 @@ gopls handles completion, imports and formatting (goimports). Completion also su
 | `ctxf` | `func Name(ctx context.Context) error` |
 
 **Postfix completions** (built into gopls, shown with a `!`): type an expression, then `.` and pick one. `err.iferr!` writes `if err != nil { return 0, … }` with the right zero values for the function's returns. `err.ifnotnil!` gives an empty `if err != nil` block. Others: `x.print!`, `items.range!`, `s.append!`, `x.var!`, `m.keys!`, `s.len!`.
+
+## C# / .NET
+
+[easy-dotnet.nvim](https://github.com/GustavEikaas/easy-dotnet.nvim) gives Roslyn (completion, diagnostics, formatting, code actions), run/build/watch, a test runner, NuGet, EF Core and user secrets. It is installed with the other plugins but **only loaded when you open a C#/.NET file** (`.cs`, `.csproj`, `.sln`, `.slnx`, `.razor`, `.cshtml`, `Directory.*.props`) or run `:Dotnet`. Go, TS and the rest never load it. Works with .NET 11 / C# 15.
+
+Install the tools once:
+
+```bash
+dotnet tool install -g EasyDotnet
+dotnet tool install -g roslyn-language-server --prerelease
+```
+
+macOS adds `~/.dotnet/tools` to the PATH with a literal `~` that nothing expands, so this config adds the real path when it loads easy-dotnet (the fish config does the same for the shell).
+
+**New files.** An empty `.cs` file that exists on disk (created with `a` in the explorer, or `:Dotnet new`) gets a file-scoped namespace and a class named after the file (`IFoo.cs` → interface). `:e Foo.cs` on a file that doesn't exist yet stays empty.
+
+| Key | Action |
+| --- | --- |
+| `<leader>xr` / `<leader>xw` | run / watch (picks project and remembers it) |
+| `<leader>xb` | build, errors in the quickfix list |
+| `<leader>xt` / `<leader>xT` | test runner / test the whole solution |
+| `<leader>xe` | errors across the solution |
+| `<leader>xn` | new project or item (`dotnet new`) |
+| `<leader>xa` / `<leader>xo` | add NuGet package / show outdated (`<leader>xu` / `<leader>xU` upgrade) |
+| `<leader>xs` | user secrets |
+| `<leader>Tr` / `<leader>Tf` | run test under cursor / tests in file |
+| `<leader>Tp` | peek stack trace of a failed test |
+
+In the test runner: `<leader>r` / `<leader>R` run one / all, `o` expand, `]f` next failure, `<leader>p` stack trace, `q` close. Everything else (EF migrations, clean, restore, pack…) is under `:Dotnet` (no arguments opens a picker). Diagnostics in an open file refresh on its next change. No debugger yet (needs nvim-dap). `:checkhealth easy-dotnet` shows the setup.
 
 ## Troubleshooting
 

@@ -55,6 +55,8 @@ miniclue.setup({
 		{ mode = "n", keys = "<Leader>u", desc = "+toggles" },
 		{ mode = "n", keys = "<Leader>n", desc = "+notes" },
 		{ mode = "n", keys = "<Leader>o", desc = "+open" },
+		{ mode = "n", keys = "<Leader>x", desc = "+dotnet" },
+		{ mode = "n", keys = "<Leader>T", desc = "+tests (C#)" },
 		miniclue.gen_clues.builtin_completion(),
 		miniclue.gen_clues.g(),
 		miniclue.gen_clues.marks(),
