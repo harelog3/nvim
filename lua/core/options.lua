@@ -9,6 +9,9 @@ opt.cursorline = true
 -- colors
 opt.termguicolors = true
 
+-- cursor blinks in every mode (in a terminal, Ghostty sets the blink speed)
+opt.guicursor:append("a:blinkwait500-blinkon500-blinkoff500")
+
 -- tabs and spaces
 opt.tabstop = 4
 opt.shiftwidth = 4
