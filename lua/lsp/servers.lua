@@ -127,6 +127,20 @@ vim.lsp.config("html", {
 	filetypes = { "html", "htmlangular", "templ" },
 })
 
+-- JSON: schemas for .NET config files (downloaded by the server on first use)
+vim.lsp.config("jsonls", {
+	settings = {
+		json = {
+			validate = { enable = true },
+			schemas = {
+				{ fileMatch = { "appsettings.json", "appsettings.*.json" }, url = "https://json.schemastore.org/appsettings.json" },
+				{ fileMatch = { "launchSettings.json" }, url = "https://json.schemastore.org/launchsettings.json" },
+				{ fileMatch = { "global.json" }, url = "https://json.schemastore.org/global.json" },
+			},
+		},
+	},
+})
+
 vim.lsp.config("tailwindcss", {
 	settings = {
 		tailwindCSS = {

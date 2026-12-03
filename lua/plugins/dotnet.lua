@@ -43,6 +43,13 @@ local function load()
 		},
 	})
 
+	-- easy-dotnet marks these as json5, which jsonls ignores; jsonc keeps
+	-- comments allowed and the JSON LSP (with schemas) attached
+	vim.filetype.add({
+		filename = { ["secrets.json"] = "jsonc", ["launchSettings.json"] = "jsonc", ["appsettings.json"] = "jsonc" },
+		pattern = { ["appsettings%.%a+%.json"] = "jsonc" },
+	})
+
 	local map = function(lhs, cmd, desc)
 		vim.keymap.set("n", lhs, "<cmd>Dotnet " .. cmd .. "<CR>", { desc = desc })
 	end
