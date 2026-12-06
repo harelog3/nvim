@@ -53,10 +53,13 @@ vim.pack.add({
 	gh("kristijanhusak/vim-dadbod-completion"),
 }, { confirm = false })
 
--- C#/.NET: installed, but only loaded on C# files (see plugins/dotnet.lua)
+-- Installed but not loaded at startup; each one loads only where it is needed
 vim.pack.add({
+	-- C#/.NET: only on C# files (see plugins/dotnet.lua)
 	gh("nvim-lua/plenary.nvim"),
 	gh("GustavEikaas/easy-dotnet.nvim"),
+	-- ArkType: only loaded in projects that depend on arktype (see plugins/arktype.lua)
+	{ src = gh("arktypeio/arktype"), name = "arktype.nvim" },
 }, { confirm = false, load = function() end })
 
 require("plugins.colorscheme")
@@ -68,3 +71,4 @@ require("plugins.completion")
 require("plugins.format")
 require("plugins.sql")
 require("plugins.dotnet")
+require("plugins.arktype")

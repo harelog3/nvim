@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "arktype.nvim": {
+      "rev": "2264d0d98334360e348ff078c3338be4838a621d",
+      "src": "https://github.com/arktypeio/arktype"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",

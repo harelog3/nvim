@@ -1,6 +1,6 @@
 # Neovim config
 
-A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, C#/.NET, Svelte/Solid and SQL (SQLite first).
+A small Neovim setup built on the native plugin manager (`vim.pack`). It targets TypeScript/Node, Go, C#/.NET, Svelte/Solid (plus ArkType) and SQL (SQLite first).
 
 Theme: **Catppuccin** (Latte in light mode, Mocha in dark mode). It switches between light and dark with the macOS appearance, checked at startup and whenever Neovim regains focus, so it also works inside tmux. The statusline is custom and uses no plugin.
 
@@ -190,6 +190,14 @@ gopls handles completion, imports and formatting (goimports). Completion also su
 | `ctxf` | `func Name(ctx context.Context) error` |
 
 **Postfix completions** (built into gopls, shown with a `!`): type an expression, then `.` and pick one. `err.iferr!` writes `if err != nil { return 0, … }` with the right zero values for the function's returns. `err.ifnotnil!` gives an empty `if err != nil` block. Others: `x.print!`, `items.range!`, `s.append!`, `x.var!`, `m.keys!`, `s.len!`.
+
+## ArkType
+
+[arktype.nvim](https://arktype.io/docs/editor#neovim) highlights the syntax inside ArkType strings (`type({ name: "string > 2" })`) and keeps `os` out of vtsls auto-imports so `type` comes from arktype. Completion inside those strings comes from vtsls through blink, as for any TS project.
+
+It is installed with the other plugins but **only loaded when a JS/TS file belongs to a project whose `package.json` depends on `arktype`**. Its inline error summaries ("lens") stay off, so diagnostics look the same as everywhere else. Once loaded, the `os` exclusion also applies to TS projects opened later in that session.
+
+The first load compiles the ArkType tree-sitter parser (`cc` or the `tree-sitter` CLI). After updating plugins, run `:ArkTypeBuild` and restart. `:checkhealth arktype` shows the setup.
 
 ## C# / .NET
 
