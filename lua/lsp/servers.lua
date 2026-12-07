@@ -173,6 +173,7 @@ return {
 	"emmet_language_server",
 	"jsonls",
 	"yamlls",
+	"tombi", -- TOML (mise, Cargo, pyproject…) with SchemaStore schemas
 
 	-- linters
 	"eslint",

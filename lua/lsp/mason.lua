@@ -14,6 +14,7 @@ local ensure_installed = {
 	"css-lsp",
 	"json-lsp",
 	"yaml-language-server",
+	"tombi",
 	"emmet-language-server",
 	"gopls",
 	"postgres-language-server",

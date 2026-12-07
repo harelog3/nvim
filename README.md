@@ -173,6 +173,18 @@ Run `docker compose up -d`, open Neovim, and any `.sql` file (migrations, sqlc q
 
 Without the UI: `:DB sqlite:dev.db select * from users`.
 
+## TOML
+
+[tombi](https://tombi-toml.github.io/tombi/) (installed by Mason) completes, validates and documents TOML from SchemaStore schemas, so `mise.toml`, `Cargo.toml`, `pyproject.toml` and similar work with no setup. It also formats on save (spacing only, keys are not reordered).
+
+For a file SchemaStore doesn't know, put a schema at the top of it:
+
+```toml
+#:schema https://example.com/my-schema.json
+```
+
+`#:schema ./schema.json` (relative to the file) also works.
+
 ## Go
 
 gopls handles completion, imports and formatting (goimports). Completion also suggests packages you haven't imported yet if they are already in the module cache (`~/go/pkg/mod`).
