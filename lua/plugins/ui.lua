@@ -96,8 +96,9 @@ Snacks.setup({
 			},
 		},
 		sources = {
-			grep = { hidden = false, ignored = false },
-			files = { hidden = true },
+			-- AI agent folders stay out of search (the explorer still shows them)
+			grep = { hidden = false, ignored = false, exclude = { ".claude", ".agents" } },
+			files = { hidden = true, exclude = { ".claude", ".agents" } },
 
 			-- Minimal file tree: a dim ▸/▾ in place of
 			-- folder icons, plain folder names, indentation without guide lines.
